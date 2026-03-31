@@ -1,0 +1,5 @@
+dist-newstyle/
+cabal_build_error.log
+*.exe
+*.o
+*.hi

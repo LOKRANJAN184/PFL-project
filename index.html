@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAE Capstone Project | Lok Ranjan S</title>
+    <!-- Google Fonts for Academic Look -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">VAE Capstone</h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About VAE</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#monitor">Monitor</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#" id="loginBtn" class="nav-login-btn">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. Home Section -->
+    <section id="home" class="section hero-section fade-in">
+        <div class="container">
+            <p class="subtitle">Capstone Project</p>
+            <h1 class="project-title">Hasktorch-based Variational Autoencoder (VAE) for Learning Latent Distributions of
+                Benign Sensor Data</h1>
+            <h3 class="author-name">PFL</h3>
+            <p class="project-desc">
+                An advanced exploration of generative modeling using Haskell and libtorch.
+                This project focuses on leveraging Variational Autoencoders to learn the underlying
+                latent distributions of normal, benign sensor data, paving the way for robust
+                unsupervised anomaly detection in complex systems.
+            </p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- 2. About VAE Section -->
+    <section id="about" class="section bg-light slide-in">
+        <div class="container">
+            <h2 class="section-title">About Variational Autoencoders</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>What is an Autoencoder?</h3>
+                    <p>An autoencoder is a neural network designed to learn efficient representations (encoding) of
+                        unlabeled data. The network consists of an integrated encoder, which compresses the input, and a
+                        decoder, which attempts to reconstruct the original input from the compressed latent
+                        representation.</p>
+                </div>
+                <div class="card">
+                    <h3>What is a Variational Autoencoder (VAE)?</h3>
+                    <p>A VAE is a generative model that adds a probabilistic twist to the standard autoencoder. Instead
+                        of encoding an input as a single point, a VAE encodes it as a distribution over the latent
+                        space. This allows for the generation of new data by sampling from this learned continuous
+                        latent space.</p>
+                </div>
+            </div>
+
+            <div class="card full-width mt-2">
+                <h3>The Reparameterization Trick</h3>
+                <p>To train the model using backpropagation, we need a differentiable process. However, sampling from a
+                    distribution (like a Gaussian) is non-deterministic and not differentiable. The reparameterization
+                    trick sidesteps this by expressing the random variable <i>z</i> as a deterministic function of the
+                    mean (&mu;) and standard deviation (&sigma;), plus a separate source of noise (&epsilon;).</p>
+                <div class="formula-box">
+                    <p>Let <span class="math">z &sim; &#x1D4A9;(&mu;, &sigma;<sup>2</sup>)</span></p>
+                    <p>We reparameterize this as:</p>
+                    <p class="highlight-math">z = &mu; + &sigma; &odot; &epsilon;</p>
+                    <p>where <span class="math">&epsilon; &sim; &#x1D4A9;(0, I)</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Architecture Section -->
+    <section id="architecture" class="section slide-in">
+        <div class="container">
+            <h2 class="section-title">Architecture</h2>
+            <p class="text-center">The VAE model transforms high-dimensional sensor data into a lower-dimensional
+                probabilistic latent space.</p>
+
+            <div class="diagram-container mt-2">
+                <div class="diagram-box">
+                    <strong>Input</strong>
+                    <span>Sensor Data (x)</span>
+                </div>
+                <div class="diagram-arrow">&#8594;</div>
+                <div class="diagram-box encoder-box">
+                    <strong>Encoder</strong>
+                    <span>q<sub>&phi;</sub>(z|x)</span>
+                </div>
+                <div class="diagram-arrow">&#8594;</div>
+                <div class="diagram-box latent-box">
+                    <strong>Latent Space</strong>
+                    <span>&mu;, &sigma; &rarr; z</span>
+                </div>
+                <div class="diagram-arrow">&#8594;</div>
+                <div class="diagram-box decoder-box">
+                    <strong>Decoder</strong>
+                    <span>p<sub>&theta;</sub>(x|z)</span>
+                </div>
+                <div class="diagram-arrow">&#8594;</div>
+                <div class="diagram-box">
+                    <strong>Output</strong>
+                    <span>Reconstruction (x&#770;)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. How It Works Section -->
+    <section id="how-it-works" class="section bg-light slide-in">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Input Sensor Data</h3>
+                        <p>Time-series or multivariate sensor signals are fed into the network.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>Encoder Generates Parameters</h3>
+                        <p>The encoder outputs the mean (&mu;) and log-variance (log &sigma;<sup>2</sup>) of the latent
+                            distribution.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>Reparameterization Trick</h3>
+                        <p>A latent vector <i>z</i> is sampled using <i>z = &mu; + &sigma; &odot; &epsilon;</i>.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h3>Decoder Reconstructs Signal</h3>
+                        <p>The decoder takes <i>z</i> and attempts to produce an exact replica of the original input
+                            sensor data.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h3>Compute Loss</h3>
+                        <p>The network is optimized using a combined loss function:</p>
+                        <p class="formula-box text-center small-formula">Loss = Reconstruction Loss + KL Divergence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Live System Monitor Section (Main Feature) -->
+    <section id="monitor" class="section monitor-section slide-in">
+        <div class="container">
+            <h2 class="section-title">Live System Monitor</h2>
+            <p class="text-center">Real-time anomaly detection dashboard. The VAE monitors incoming sensor streams and
+                flags deviations.</p>
+
+            <div class="monitor-dashboard mt-2">
+                <div class="monitor-controls">
+                    <div class="control-group">
+                        <label>Sensor Stream</label>
+                        <select id="sensorSelect">
+                            <option value="temp">Temperature Sensor (Industrial)</option>
+                            <option value="vib">Vibration Sensor (Turbine)</option>
+                            <option value="flow">Flow Rate Sensor (Liquid)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <button id="startStream" class="btn btn-primary">Start Live Feed</button>
+                        <button id="stopStream" class="btn btn-danger" disabled>Stop Feed</button>
+                    </div>
+                    <div class="control-group">
+                        <button id="injectAnomaly" class="btn btn-warning" disabled>Inject Anomaly</button>
+                    </div>
+                    <div class="status-panel">
+                        <div class="status-indicator" id="systemStatus">
+                            <span class="status-dot"></span>
+                            <span class="status-text">SYSTEM STANDBY</span>
+                        </div>
+                        <div class="status-metric">
+                            <label>Reconstruction Loss:</label>
+                            <span id="liveLoss">0.0000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="monitor-display">
+                    <div class="chart-container monitor-chart">
+                        <canvas id="liveMonitorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="anomaly-log-section mt-2">
+                <h3>Historical Anomaly Log</h3>
+                <div class="table-responsive">
+                    <table class="log-table" id="anomalyLogTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Sensor</th>
+                                <th>Max Loss</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Log entries will be inserted here -->
+                            <tr class="empty-row"><td colspan="4">No anomalies detected during this session.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Demo Simulation Section -->
+    <section id="demo" class="section bg-light slide-in">
+        <div class="container text-center">
+            <h2 class="section-title">Demo Simulation</h2>
+            <p>This frontend simulation demonstrates the VAE's theoretical behavior. Below is a simulated sensor signal
+                (a sine wave) with added stochastic noise. The "Reconstructed" signal represents the VAE's output, which
+                effectively smooths and captures the core underlying distribution by discarding anomalous noise.</p>
+
+            <div class="demo-controls mt-2">
+                <button id="generateBtn" class="btn btn-primary">Generate Random Data</button>
+            </div>
+
+            <div class="custom-input-section mt-2">
+                <h3>Or Test Custom Data</h3>
+                <p class="small-text">Enter up to 100 comma-separated numeric values (e.g. 0.5, 1.2, -0.3...)</p>
+                <textarea id="customDataInput" rows="3" placeholder="0.0, 0.5, 1.0, 0.5, 0.0..."></textarea>
+                <button id="compressBtn" class="btn btn-secondary mt-1">Compress & Reconstruct</button>
+                <div id="inputError" class="error-text" style="display: none;">Invalid input. Please enter valid
+                    numbers.</div>
+            </div>
+
+            <div class="chart-container mt-2">
+                <canvas id="sensorChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Technologies Used Section -->
+    <section id="technologies" class="section bg-light slide-in">
+        <div class="container">
+            <h2 class="section-title">Technologies Used</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">H</div>
+                    <h3>Haskell</h3>
+                    <p>Purely functional programming language used for the core system logic.</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">Ht</div>
+                    <h3>Hasktorch</h3>
+                    <p>Haskell bindings for PyTorch supporting strongly typed tensor operations.</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">L</div>
+                    <h3>libtorch</h3>
+                    <p>The underlying C++ backend powering the deep learning tensor computations.</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">VAE</div>
+                    <h3>Variational Autoencoder</h3>
+                    <p>The deep generative architecture used for latent feature extraction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Conclusion Section -->
+    <section id="conclusion" class="section slide-in">
+        <div class="container text-center">
+            <h2 class="section-title">Conclusion & Applications</h2>
+            <p class="conclusion-text">
+                By learning the strictly typical latent distribution of benign sensor data, this VAE architecture
+                establishes a robust baseline for normality. When deployed in IoT environments or industrial control
+                systems, any real-time data that incurs a critically high reconstruction loss or deviates significantly
+                in the latent space can be instantly flagged as an anomaly or potential intrusion.
+            </p>
+            <div class="highlight-box mt-2">
+                <strong>Primary Application:</strong> Unsupervised Anomaly Detection in IoT Systems
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>Capstone Project 2026 | PFL</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="text-center">Admin Login</h2>
+            <form id="loginForm" class="mt-2">
+                <div class="form-group">
+                    <label for="username">Username / Researcher ID</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group mt-1">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width mt-2">Access Model Dashboard</button>
+                <p id="loginMessage" class="text-center mt-1" style="display: none;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
